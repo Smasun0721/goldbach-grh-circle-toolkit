@@ -80,7 +80,7 @@ def main():
             if not is_prime[p]:
                 continue
             m = N - p
-            if m <= 1 or not (N < m ** 5):
+            if m <= 1 or not (spf[m] ** 5 > N):
                 continue
             blue.append(p)
         if len(blue) < 5:

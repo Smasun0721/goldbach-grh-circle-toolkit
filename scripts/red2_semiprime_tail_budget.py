@@ -62,7 +62,7 @@ def main():
             m = N - p
             if m <= 1:
                 continue
-            if not (N < m ** 5):          # (N-p).minFac^5 > N
+            if not (spf[m] ** 5 > N):          # (N-p).minFac^5 > N
                 continue
             blue.append(p)
         if not blue:
