@@ -1,0 +1,16 @@
+{
+  "id": "red2_semiprime_tail_budget",
+  "kind": "cli",
+  "stage": "sieve-linnik",
+  "summary": "Measure the semiprime tail proportion of the rough-fifth-parity blue set and compare it with the threshold 2/3 - 39/1000, using exact integer comparisons.",
+  "path": "scripts/red2_semiprime_tail_budget.py",
+  "argv": [
+    "python",
+    "scripts/red2_semiprime_tail_budget.py",
+    "40000",
+    "2"
+  ],
+  "references": [
+    "docs/attempts/index.d/2026-12-09-red2-semiprime-tail-budget.md"
+  ]
+}
