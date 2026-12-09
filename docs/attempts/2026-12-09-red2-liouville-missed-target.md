@@ -201,3 +201,15 @@ python docs/attempts/2026-12-09-red2-liouville-missed-target/red2_goldbach_small
 
 这是数值证书，不是 Goldbach 的证明；它只把有限部分的前提变成可核对的事实。
 
+## 7. Chen 下界权重构造的排查（2026-12-10）
+
+服务器实测确认 `Conjectures.Goldbach.RedBChenSignedMissBudget` 的 import 被 CI 接受（缓存与在线索引未列它，但服务器受信快照更全），因此它给漏点处的方向性下界 `M−T−E ≤ L` 可用。为闭合主定理，需要该下界超过 pass 给的上界 `scale N = π(N)/log log(N+16)`。
+
+尝试了 Chen 允许的权重族 `wm ≤ 1_{rough}`、`wp ≥ 1_{rough((N−p)/q)}`：
+
+- `wm≡1`、`wp` 取约束最小值：`M−T−E` 在 N=100/1000/10000/100000 分别为 15/76/340/1462，均低于 scale 16/87/554/3925。
+- `wm=μ(N−p)·(−1)^Ω`（使 Chen 的 L 恰为 μ channel 在 t=1 的全和，可被 hcontra 约束）：无平方因子时 wm=1，但 `wp` 仍受下界约束不能取 0，`M−T−E` 同样低于 scale。
+- 令 `z₀=⌊√N⌋` 使 band 为空、`wp` 可取 0：粗糙补数计数仍低于 scale。
+
+结论：Chen 的方向性下界在三种权重构造下都弱于蓝组预算，无法单独推出矛盾。这解释了主定理为何仍缺最后一步；复现脚本见同目录 `chen_bound_analysis.py`。这是数值推导，不是对全称命题的证明。
+
