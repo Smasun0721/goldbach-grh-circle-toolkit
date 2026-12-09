@@ -1,0 +1,16 @@
+{
+  "id": "red2_check_all_layers_at_miss",
+  "kind": "cli",
+  "stage": "sieve-linnik",
+  "summary": "Scan the permitted square layers, moduli and residue classes of the Red 2 blue test at a simulated genuine miss, with the damping optimised.",
+  "path": "scripts/red2_check_all_layers_at_miss.py",
+  "argv": [
+    "python",
+    "scripts/red2_check_all_layers_at_miss.py",
+    "--max-n",
+    "10000000"
+  ],
+  "references": [
+    "docs/attempts/index.d/2026-12-09-red2-liouville-missed-target.md"
+  ]
+}

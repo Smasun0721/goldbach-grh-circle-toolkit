@@ -1,0 +1,16 @@
+{
+  "id": "red2_brute_force_check",
+  "kind": "cli",
+  "stage": "sieve-linnik",
+  "summary": "Independent cross-check of the Red 2 blue bound: every window enumerated, no Kadane argument.",
+  "path": "scripts/red2_brute_force_check.py",
+  "argv": [
+    "python",
+    "scripts/red2_brute_force_check.py",
+    "--n",
+    "1000"
+  ],
+  "references": [
+    "docs/attempts/index.d/2026-12-09-red2-liouville-missed-target.md"
+  ]
+}
