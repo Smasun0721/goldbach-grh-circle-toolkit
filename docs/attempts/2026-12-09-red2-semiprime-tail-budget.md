@@ -30,7 +30,7 @@
 ## 3. 复现
 
 ```bash
-python scripts/red2_semiprime_tail_budget.py 60000 2
+python docs/attempts/2026-12-09-red2-liouville-missed-target/red2_semiprime_tail_budget.py 60000 2
 ```
 
 输出包含全体最大比例、越界 N 列表，以及按 N ≥ cut 分段的最大比例。
