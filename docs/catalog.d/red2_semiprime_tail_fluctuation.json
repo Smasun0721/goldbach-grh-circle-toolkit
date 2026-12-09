@@ -1,0 +1,17 @@
+{
+  "id": "red2_semiprime_tail_fluctuation",
+  "kind": "cli",
+  "stage": "sieve-linnik",
+  "summary": "Separate the singular-series effect from the random fluctuation in the semiprime tail proportion of the rough-fifth blue set, and report the proportion per singular-series class.",
+  "path": "scripts/red2_semiprime_tail_fluctuation.py",
+  "argv": [
+    "python",
+    "scripts/red2_semiprime_tail_fluctuation.py",
+    "20000",
+    "50",
+    "500"
+  ],
+  "references": [
+    "docs/attempts/index.d/2026-12-09-red2-semiprime-tail-budget.md"
+  ]
+}
