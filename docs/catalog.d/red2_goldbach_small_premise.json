@@ -1,0 +1,15 @@
+{
+  "id": "red2_goldbach_small_premise",
+  "kind": "cli",
+  "stage": "sieve-linnik",
+  "summary": "Verify by direct sieve that the finite small-N premise of the red2 payoff lemma holds up to a bound, and report the largest minimal witness.",
+  "path": "scripts/red2_goldbach_small_premise.py",
+  "argv": [
+    "python",
+    "scripts/red2_goldbach_small_premise.py",
+    "100000"
+  ],
+  "references": [
+    "docs/attempts/index.d/2026-12-09-red2-liouville-missed-target.md"
+  ]
+}
