@@ -10,7 +10,6 @@
   ],
   "symbols": [
     "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.mu_channel_inside_budget_general",
-    "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.mu_channel_inside_budget",
     "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.mu_channel_inside_mass_budget",
     "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.singularSeries",
     "GoldbachCircleToolkit.ReflectedPrefixBudgetBridge.massBudget",

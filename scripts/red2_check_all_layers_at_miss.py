@@ -213,8 +213,6 @@ def main() -> int:
                           d, layer_worst, layer_worst / budget, len(sel), len(sel_b), layer_t))
         if info:
             print("          worst configuration (d, q, r, channel, |A|, |B|) = {}".format(info))
-    print("worst/E below 1: even the most favourable factorisation and damping keep the "
-          "blue sums under the budget at a miss")
     return 0
 
 

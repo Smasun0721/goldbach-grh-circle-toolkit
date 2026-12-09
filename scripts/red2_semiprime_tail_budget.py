@@ -18,7 +18,6 @@ Usage: python scripts/red2_semiprime_tail_budget.py [n_max] [step]
 import sys
 
 
-import sys
 
 def sieve(limit):
     is_prime = bytearray([1]) * (limit + 1)

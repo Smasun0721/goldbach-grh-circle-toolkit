@@ -76,31 +76,17 @@ theorem mu_channel_inside_budget_general
         |∑ p ∈ (Finset.range N).filter Nat.Prime |>.filter
               (fun p => p ≤ y ∧ Nat.mod p q = r), (ArithmeticFunction.moebius (N - p) : ℝ)|
           ≤ bud N / 2) :
-    (by
-      classical
-      exact
-        ∃ N₀ : ℕ, 4 ≤ N₀ ∧ ∀ N ≥ N₀, Even N →
+∃ N₀ : ℕ, 4 ≤ N₀ ∧ ∀ N ≥ N₀, Even N →
           ∀ (l u q r : ℕ), l ≤ u → u ≤ N → 0 < q → (q : ℝ) ≤ Real.log ((N : ℝ) + 2) → r < q →
             |∑ p ∈ ((Finset.range N).filter Nat.Prime).filter
                   (fun p => l ≤ p ∧ p ≤ u ∧ Nat.mod p q = r),
                 (ArithmeticFunction.moebius (N - p) : ℝ)| ≤ bud N) := by
   refine ⟨4, by norm_num, ?_⟩
   intro N hN heN l u q r hl hu hq hlog hr
-  have hden : 0 < Real.log (Real.log ((N : ℝ) + 16)) := by
-    have hnonneg : 0 ≤ Real.log ((N : ℝ) + 16) := by
-      have h1 : (1 : ℝ) ≤ (N : ℝ) + 16 := by
-        exact_mod_cast (show (1 : ℕ) ≤ N + 16 by omega)
-      exact Real.log_nonneg h1
-    rw [Real.log_pos_iff hnonneg]
-    rw [Real.lt_log_iff_exp_lt (by positivity)]
-    have hlt := Real.exp_one_lt_three
-    have h3 : (3 : ℝ) ≤ (N : ℝ) + 16 := by
-      exact_mod_cast (show (3 : ℕ) ≤ N + 16 by omega)
-    linarith
-  set P : Finset ℕ := (Finset.range N).filter Nat.Prime with hP
-  set A : Finset ℕ := P.filter (fun p => p ≤ u ∧ Nat.mod p q = r) with hA
-  set B : Finset ℕ := P.filter (fun p => p < l ∧ Nat.mod p q = r) with hB
-  set W : Finset ℕ := P.filter (fun p => l ≤ p ∧ p ≤ u ∧ Nat.mod p q = r) with hW
+  set P : Finset ℕ := (Finset.range N).filter Nat.Prime
+  set A : Finset ℕ := P.filter (fun p => p ≤ u ∧ Nat.mod p q = r)
+  set B : Finset ℕ := P.filter (fun p => p < l ∧ Nat.mod p q = r)
+  set W : Finset ℕ := P.filter (fun p => l ≤ p ∧ p ≤ u ∧ Nat.mod p q = r)
   have hAu : |∑ p ∈ A, (ArithmeticFunction.moebius (N - p) : ℝ)| ≤
       bud N / 2 := by
     have h := hpref N hN heN u q r (by omega) hq hlog hr

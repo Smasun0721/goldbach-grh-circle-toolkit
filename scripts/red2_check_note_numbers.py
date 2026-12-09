@@ -93,7 +93,7 @@ def main() -> int:
 
     here = (pathlib.Path(args.notes_dir) if args.notes_dir
             else pathlib.Path(__file__).resolve().parent.parent).resolve()
-    notes = list(here.glob("research/notes/*.md"))
+    notes = list(here.glob("docs/attempts/2026-12-09-red2-*.md"))
     if not notes:
         print("no notes found under " + str(here))
         return 2
@@ -103,7 +103,7 @@ def main() -> int:
 
     targets = sorted(N for N in RATIO_TABLE if N <= args.max_n)
     print("running the layer tool on %d sizes" % len(targets))
-    layer_text = run(here / "tools" / "red2_check_all_layers_at_miss.py",
+    layer_text = run(here / "scripts" / "red2_check_all_layers_at_miss.py",
                      ["--max-n", args.max_n, "--targets"] + targets + ["--per-layer"])
     layers = parse_layer_table(layer_text)
     for N, quoted in sorted(RATIO_TABLE.items()):
@@ -127,7 +127,7 @@ def main() -> int:
     spreads = sorted(N for N in SIGMA_FITS if N <= args.max_n)
     if spreads:
         print("running the singular series script on %d sizes" % len(spreads))
-        spread_text = run(here / "tools" / "red2_typical_spread.py",
+        spread_text = run(here / "scripts" / "red2_typical_spread.py",
                           ["--sizes"] + spreads + ["--half-width", 200])
         got = parse_spread(spread_text)
         for N, (quoted_slope, quoted_star) in sorted(SIGMA_FITS.items()):

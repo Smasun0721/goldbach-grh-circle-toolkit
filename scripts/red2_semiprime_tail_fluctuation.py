@@ -1,20 +1,10 @@
 #!/usr/bin/env python3
-"""Why the semiprime tail proportion moves: the singular series, not the fluctuation.
+"""Measure a semiprime tail proportion together with sigma(N) and a local z-score.
 
-For every even N in the scanned range this script measures
-
-    proportion(N) = |{p in C N : N - p = q * r with primes q <= r, q^1000 > N^201}| / |C N|
-
-together with the singular series sigma(N) of N and a local standard score of the blue
-count |C N| (deviation from the mean over a window of neighbouring even N).  The
-comparison separates two explanations:
-
-  * a random fluctuation of the denominator |C N| (the local standard score), and
-  * the systematic effect of sigma(N) (the singular series of the even integer).
-
-The measurement separates them: the proportion tracks sigma(N) and is essentially
-uncorrelated with the local fluctuation, so the denominator's systematic level is
-what moves the proportion.
+The earlier claim that the proportion tracks sigma(N) was retracted: it came from a
+bug in the roughness condition of the blue set.  After the correction the measured
+correlation with sigma(N) is weak, so this script merely reports both quantities and
+lets the caller judge; it does not assert any dependence.
 
 Usage: python scripts/red2_semiprime_tail_fluctuation.py [n_max] [window] [cut]
 """
@@ -24,7 +14,6 @@ import sys
 from collections import defaultdict
 
 
-from collections import defaultdict
 
 def sieve(limit):
     is_prime = bytearray([1]) * (limit + 1)
@@ -50,7 +39,7 @@ def smallest_factors(limit):
 def singular_series(N):
     if N % 2:
         return None
-    sigma = 2.0
+    sigma = 2.0 * 0.660161815846869573927812110014  # C2
     m = N
     while m % 2 == 0:
         m //= 2

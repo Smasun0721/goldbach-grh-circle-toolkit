@@ -191,8 +191,6 @@ def main() -> int:
                .format(N, pi_n, budget, naive, naive / budget, worst, worst / budget,
                        n_b, worst_t, str(worst_window) + " " + worst_channel))
         print(row)
-    print("worst/E below 1: even the most favourable factorisation and damping keep the "
-          "blue sums under the budget at a miss")
     return 0
 
 
