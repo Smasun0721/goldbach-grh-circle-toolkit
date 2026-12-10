@@ -73,9 +73,13 @@ def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
     start = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     stride = int(sys.argv[3]) if len(sys.argv) > 3 else 2
+    simulate = len(sys.argv) > 4 and sys.argv[4] == "miss"
     pi, omega, primes, mu = sieve(limit)
     fails = []
     worst = []
+    closest_list = []
+    closest_ratio = 0.0
+    closest = None
     for N in range(start, limit + 1, stride):
         budget = pi[N - 1] / math.log(math.log(N + 16))
         qmax = int(math.log(N + 2))
@@ -95,6 +99,8 @@ def main():
                         m = N - p
                         if m % d2 != 0:
                             continue
+                        if simulate and m > 1 and omega[m] == 1:
+                            continue
                         row.append((p, m // d2))
                     if not row:
                         continue
@@ -109,14 +115,26 @@ def main():
                                     best_ratio = ratio
                                     best_info = (name, q, r, d, t, span,
                                                  row[span[0]][0], row[span[1]][0])
+                            elif value > 0 and value / budget > closest_ratio:
+                                closest_ratio = value / budget
+                                closest = (N, name, q, r, d, t, span,
+                                           row[span[0]][0], row[span[1]][0])
         if best_info is not None:
             fails.append(N)
             worst.append((N, round(best_ratio, 3), best_info))
+        if closest_ratio > 0:
+            closest_list.append((N, round(closest_ratio, 3), closest[1:]))
     print("even integers scanned:", len(range(start, limit + 1, stride)))
+    print("mode:", "simulated miss" if simulate else "actual even integer")
     print("blue test fails at:", len(fails), "of them")
     print("first failures:", fails[:20])
     print("last failures:", fails[-10:])
     for item in worst[:10]:
+        print("N=%d ratio=%.3f channel=%s q=%d r=%d d=%d t=%s span=%s"
+              % (item[0], item[1], item[2][0], item[2][1], item[2][2], item[2][3],
+                 item[2][4], item[2][5]))
+    print("closest calls (largest window sum below the budget):")
+    for item in sorted(closest_list, key=lambda row: -row[1])[:10]:
         print("N=%d ratio=%.3f channel=%s q=%d r=%d d=%d t=%s span=%s"
               % (item[0], item[1], item[2][0], item[2][1], item[2][2], item[2][3],
                  item[2][4], item[2][5]))
