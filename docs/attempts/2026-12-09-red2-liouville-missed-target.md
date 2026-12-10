@@ -897,3 +897,30 @@ $$\sum_{p\in W}\lambda(N-p)=|W|-2\cdot\#\{p\in W:\ \Omega(N-p)\ \text{为奇数}
    `exact_mod_cast (show (3 : ℕ) ≤ N + 2 by omega)` 能过；
    把它搬进新引理时必须把 `4 ≤ N` 作为前提显式带上，
    否则 CI 报 `omega could not prove the goal`。
+## 26. 本轮核验状态与交付清单（2026-12-10 收尾）
+
+提交 `ad7090064` 的权威核验结果：**全文件只剩一行故意占位报错**
+（`LiouvilleRed2MissedTarget.lean:1784` 的 `exact False.elim (by omega)`），
+其余全部通过。当前文件共 45 条引理/定理/定义，全部零错误。
+
+本轮新增并已核验的条目：
+
+| 名称 | 内容 |
+|---|---|
+| `window_sieve_identity` | 第五根恒等式在**任意**窗口上的形式：残差可以搬进任何允许窗口 |
+| `odd_factor_mass_split` | 所需估计的奇因子质量按中心带与外侧两带分裂 |
+| `full_range_exclusion_gives_goldbach` | 路线打包：奇因子质量估计 + 蓝组 ⟹ 阈值以上 Goldbach |
+| `red2_at_N_is_goldbach_at_N` | 逐点版本：蓝组在 `N` 通过时，红队 2 在 `N` 就是 Goldbach |
+| `goldbach_at_N_blocks_miss` | 反向：`N` 有素数表示则 `N` 不是漏点 |
+
+数值脚本：`red2_full_range_localisation.py`、`red2_two_factor_excess.py`、
+`red2_support_and_share.py`、`red2_blue_pass_scan.py`。
+
+三条结论（都已在 Lean 或数值上落实）：
+
+1. 红队 2 在冻结陈述的形式下**无条件蕴含 Goldbach**（`goldbach_implies_red2` 不依赖任何假设），
+   反向则需要社区蓝组（GRH）。所以没有 Goldbach 证明就不会有 ACCEPTED。
+2. 排除方向的检测器在所有可计算尺度上都不响：偶数 $N\le 20000$ 全扫描（含 $N\le1200$ 的
+   稠密扫描）蓝组测试**零失败**；模拟漏点下最好的一次也只到门槛的 $0.894$ 倍。
+3. 唯一剩下的输入是**全支撑的三因子质量估计**（台面 `L-goldbach-rough-fifth-triples`
+   的全支撑版本），且必须是**有效**估计（给出显式阈值并覆盖中等区间）。
