@@ -1255,3 +1255,23 @@ $$\neg\big(\text{$N$ 是漏点}\big)\ \vee\ \neg\mathrm{pass}(N),$$
 
 这与第 36 节「最佳窗口就是满窗」合起来，给外带方向一个明确的小任务：
 在 $p\le N/3$ 与 $p\ge2N/3$ 上，把三因子补数的计数压到门槛以下约 $15\%$ 即可。
+## 39. 插件点：三块估计怎么合成（2026-12-11 追加）
+
+本文件新增 `full_range_odd_mass_bound_excludes`，把第 37 节的三块估计合成写成**一条可直接代入**的排除定理：
+
+> 若对偶数 $N$ 有
+> $$\#\{p<N:\ p\ \text{素数},\ \Omega(N-p)\ \text{为奇}\}\ <\frac{1-1/\log\log(N+16)}2\cdot\pi(N),$$
+> 则蓝组测试在 $N$ 失败。
+
+配合 `odd_factor_mass_three_way_split`，三块各自要交付什么就一目了然：
+①（中心带+粗糙）由台面 `L-goldbach-rough-fifth-triples` 给出；
+②（中心带+非粗糙）中非平方自由部分由 `RoughFifthSquareError` 给出、平方自由部分仍缺；
+③（外侧两带）完全缺。
+第 38 节的测量显示，三块中**③占奇因子质量的约三分之二**，
+而把③压到门槛以下所需的改进只有约 $15\%$。
+
+同时本文件还补齐了窗口化的另一半（平方层 $d>1$）：
+`scaled_window_sieve_identity`、`scaled_window_small_odd_mass_excludes`、
+`scaled_window_miss_forces_odd_mass`，
+以及 `central_candidates_in_window`（台面的中心候选集落在允许窗口 `Ioc (N/3) (2N/3)` 内），
+说明那两道题控制的量**本身就是蓝组某个允许窗口上的和**。
