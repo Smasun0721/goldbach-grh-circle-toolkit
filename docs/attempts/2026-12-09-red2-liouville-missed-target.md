@@ -1203,3 +1203,27 @@ $$\neg\big(\text{$N$ 是漏点}\big)\ \vee\ \neg\mathrm{pass}(N),$$
 
 换句话说，红队 2 的排除路线只在**整除类**上、且只在**满窗**上有效果；
 要覆盖一般偶数，只能靠 Goldbach 本身（第 30 节）。
+## 37. 剩余输入的精确形状：社区覆盖到哪、空白在哪（2026-12-11 追加）
+
+核对台面上 $C_N$（中心带 + 五次根粗糙）上的各层预算之后，可以把「全范围奇因子质量」
+精确拆成三段，本文件已把这段拆分写成可核验的引理 `odd_factor_mass_three_way_split`：
+
+| 段 | 内容 | 现状 |
+|---|---|---|
+| ① 中心带 + 粗糙 | $C_N$ 内的奇因子质量（三因子层，粗糙支撑上 $\Omega\le4$） | 台面 `L-goldbach-rough-fifth-triples`（6450）在做 |
+| ② 中心带 + 非粗糙 | 中心带内补数非五次根粗糙的部分 | 其中**非平方自由**部分由已核验模块 `RoughFifthSquareError` 覆盖；**平方自由**部分无模块覆盖 |
+| ③ 外侧两带 | $p\le N/3$ 与 $p\ge2N/3$ | 无任何已核验模块覆盖 |
+
+台面在 $C_N$ 上做的其实是**逐层预算**：
+`L-goldbach-red2-semiprime-tail-budget-two-thirds`（半素数尾 $\le(2/3-39/1000)|C|$）、
+`L-goldbach-red2-semiprime-tail-budget-six-tenths`（半素数尾 $\le561/1000|C|$）、
+`L-goldbach-rough-fifth-liouville`（李维尔和 $\le(2/5-\eta)|C|$）、
+`L-goldbach-rough-fifth-triples`（三因子 $\le3/10|C|$）。
+本文件的 `central_band_tasks_imply_goldbach` 与 `rough_fifth_chain_gives_red2`
+就是把这些预算接成红队 2 的桥。
+
+⟹ **真正的公开空白只有两小块**：
+（i）中心带内**平方自由且非五次根粗糙**的三因子补数；
+（ii）外侧两带的三因子补数。
+两者都不是「全支撑三因子质量」那么大的题目，而是可以单独拆出去的小任务。
+若台面愿意把它们拆成独立题目，本侧的三段分解可以直接当作它们的题面与桥。
