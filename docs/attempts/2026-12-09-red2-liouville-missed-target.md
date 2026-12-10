@@ -1086,3 +1086,24 @@ $$\neg\big(\text{$N$ 是漏点}\big)\ \vee\ \neg\mathrm{pass}(N),$$
 被删掉的素数补数层重排成偶 $\Omega$ 的比例最容易达到阈值。
 换句话说：**红队 2 的排除方向只在整除类上真正可用**，
 而在一般的偶数上，即使把素数补数层全部重排为最有利的奇偶模式，也顶不破预算。
+## 32. 社区粗筛链的当前状态（2026-12-10 核对 origin/main）
+
+核对 `origin/main` 的 `lean/Conjectures/Goldbach/`，粗筛路线上已合入的模块有：
+
+| 模块 | 内容 |
+|---|---|
+| `Conjectures.Goldbach.RoughFifthMass` | 候选集下界 $\lvert C\rvert\ge c\,N/(\log N)^2$ |
+| `Conjectures.Goldbach.BlueRoughFifthExplicitMass` | 带奇异级数的改进下界 $(\tfrac43\log\tfrac32-\varepsilon)H(N)\le\lvert C\rvert$ |
+| `Conjectures.Goldbach.BlueRoughFifthUpperMass` | 候选集上界 $\lvert C\rvert\le 4114\,D(N)N/(\log N)^2$ |
+| `Conjectures.Goldbach.BlueRoughFifthFourBoxModel` | 四盒筛的积分模型（计算件，`decide` 化的小整数验证） |
+| `Conjectures.Goldbach.RoughFifthSquareError` | 非平方自由误差 $z\cdot\#(\text{非平方自由})\le N$ |
+
+而三道「带信息量」的估计**尚未**进入 `main`：
+`RoughFifthLiouville`（6450）、`RoughFifthTriples`（6450）、`RedTeamARoughFifthCompositeMass`（3303）。
+
+这与第 27 节的判断一致，而且更清楚：**候选集「大小」这一侧社区已经做得很扎实**（上下界都有，
+还带奇异级数修正），真正缺的恰恰是**与层结构有关**的两个估计——
+「$C$ 上的李维尔和」与「$C$ 中三因子补数的相对计数」。
+本文件的桥（`central_band_tasks_imply_goldbach`、`rough_fifth_chain_gives_red2`）正是接在这两个估计之后，
+一旦它们入 main，代入即可闭合阈值以上的部分（第 30 节说明阈值以下仍需 Goldbach 的有限尾部，
+规则集不提供证书）。
