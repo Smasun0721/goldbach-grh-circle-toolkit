@@ -467,6 +467,12 @@ $$\sum_{p \in S} \mu(N-p) = |S| - NS - 2 A_3',$$
 - `miss_support_mobius_residual`：把逐点关系求和，得出上式，
   其中素数补数层的消失由漏点假设给出。
 
+第三条是排除定理本身 `divisible_class_exclusion_mobius`：在整除类偶数上，
+若 $2 A_3' + NS + |D| + 1 < |S| - \mathrm{scale}\,N$，则全窗口的 Möbius 通道
+绝对值超过蓝组预算，即漏点处至少有一条蓝组估计不成立；
+余项的界同样由 `rough_support_complement_divisors` 与
+$|\sum \mu| \le |R_0| \le |D|$ 给出，不是假设。
+
 于是整除类上的排除条件在 Möbius 通道上写成
 $$2 A_3' + NS + |D| + 1 < |S| - \mathrm{scale}\,N,$$
 与第 13 节的 Liouville 版本 $2 T_3 + |D| + 1 < |S| - \mathrm{scale}\,N$ 平行，
