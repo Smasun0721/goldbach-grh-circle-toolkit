@@ -875,3 +875,26 @@ $$\sum_{p\in W}\lambda(N-p)=|W|-2\cdot\#\{p\in W:\ \Omega(N-p)\ \text{为奇数}
 「检测器在所有可计算的尺度上都不响」。因此冻结命题要成立，
 只能靠一个**有效**的三因子质量估计把满窗份额压到门槛以下，
 而这恰恰要求该估计在小 $N$ 上也成立（实测份额在 $N\ge2\times10^6$ 后已略高于门槛）。
+## 25. 本轮服务器核验暴露的两个 Lean 坑（供后续复用）
+
+提交 `68c2890bb` 的核验日志给出 6 条错误，全部集中在本轮新写的两条引理上，
+其余新引理（窗口级恒等式、逐点等价性）一次通过。两条坑值得记下：
+
+1. **`ext` 在 `Finset` 等式上会把右侧放到 `↔` 的左边。**
+   写成 `A ∪ B = C` 再用 `ext p` + `rw [Finset.mem_union]`，
+   则第一条分支拿到的是**并集**的成员，`rcases h with hA | hB` 才能用；
+   若把并集写在右边，`rcases` 会在 `List.filter` 展开的 `List.Mem` 上炸掉
+   （日志里的 “Dependent elimination failed … at case `List.Mem.head`”）。
+   与方向无关的写法是：
+
+   ```lean
+   refine Finset.ext fun p => ?_
+   simp only [Finset.mem_filter, Finset.mem_union]
+   by_cases hcen : … <;> simp [hcen]
+   ```
+
+2. **`omega` 需要 `4 ≤ N` 才能证 `3 ≤ N + 2`。**
+   主定理的证明体里 `4 ≤ N` 一直在上下文里，所以
+   `exact_mod_cast (show (3 : ℕ) ≤ N + 2 by omega)` 能过；
+   把它搬进新引理时必须把 `4 ≤ N` 作为前提显式带上，
+   否则 CI 报 `omega could not prove the goal`。
