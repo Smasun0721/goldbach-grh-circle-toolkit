@@ -924,3 +924,36 @@ $$\sum_{p\in W}\lambda(N-p)=|W|-2\cdot\#\{p\in W:\ \Omega(N-p)\ \text{为奇数}
    稠密扫描）蓝组测试**零失败**；模拟漏点下最好的一次也只到门槛的 $0.894$ 倍。
 3. 唯一剩下的输入是**全支撑的三因子质量估计**（台面 `L-goldbach-rough-fifth-triples`
    的全支撑版本），且必须是**有效**估计（给出显式阈值并覆盖中等区间）。
+## 27. 依赖图：红队 2 的 ACCEPTED 实际等在那两道 6450 分任务上（2026-12-10）
+
+核对台面任务表（`tasks --limit 400`）与各题简报后的依赖关系：
+
+1. **红队 2 无条件蕴含 Goldbach。** 文件里的 `goldbach_implies_red2` 不需要任何假设
+   （只用「$N$ 有素数表示 ⟹ $N$ 不是漏点」），反向才用到社区蓝组（GRH）。
+   所以 ACCEPTED 的唯一路径是 Goldbach 本身，本题**不能**靠补充一个解析估计绕开。
+2. **Goldbach 在台面上的已知路径是第五根粗筛链**：
+   - `L-goldbach-rough-fifth-mass`（**已核验** `Conjectures.Goldbach.RoughFifthMass`：中心候选集
+     $|C(N)|\ge c\,N/(\log N)^2$），
+   - `L-goldbach-rough-fifth-square-error`（**已核验** `Conjectures.Goldbach.RoughFifthSquareError`：
+     非平方自由部分 $\le N/z$，$z^5\le N$），
+   - `L-goldbach-rough-fifth-liouville`（**6450 分，进行中**，给出 $C_N$ 上 $\lambda(N-p)$ 的单侧控制），
+   - `L-goldbach-rough-fifth-triples`（**6450 分，进行中**，给出 $C_N$ 上三因子数的相对上界）。
+
+   本文件的 `central_band_tasks_imply_goldbach` 已经把这条链写成一条机器可用的定理：
+   只要后两道的假设成立，第五根恒等式在 $P=0$（真漏点）下给出
+   $\sum_C\lambda(N-p)\ge|C|-2\cdot\frac3{10}|C|=\frac25|C|$，
+   与李维题目给的 $\le(\frac25-\eta)|C|$ 矛盾 ⟹ 没有漏点 ⟹ Goldbach。
+   再由 `goldbach_implies_red2`，红队 2 立得。
+3. **于是本题的等待项不在我们这边**：我们能补的「全支撑版三因子质量」只是另一条平行路线，
+   而台面那两道 6450 分题一旦验收，本题的桥立刻闭合。
+   我们的贡献是把这条依赖写成了可核验的形式（桥定理 + 逐点版本），
+   并把「全支撑版」的缺口定位为公开空白（第 22.2 节）。
+4. **对 `L-goldbach-red-team-a-rough-fifth-composite-mass`（3303 分）的读法**：
+   它要的是中心粗筛集里**平方自由三因子补数的下界** $K\ge c\,D(N)N/\log^2N$，
+   并用二元上界筛的 $P/K$ 一致有界把素数补数数目 $P$ 压到 $K$ 的常数倍。
+   这是**奇偶屏障**方向的对照：筛数据本身分不清「素数补数」与「三因子补数」，
+   与第 21、24 节的数值结论（检测器在所有可计算尺度上都不响）方向一致。
+   注意它不能单独闭合 Goldbach：$P=0$ 只能推出 $K=0$，而把三因子质量换成
+   非平方自由部分时，只有平方自由误差界 $z\cdot(\#\text{非平方自由})\le N$ 可用，
+   在 $z=N^{1/5}$ 时该界远大于 $|C|\asymp N/\log^2N$，不足以与李维题目矛盾。
+   也就是说，闭合仍然依赖「粗筛李维题目 + 粗筛三因子相对上界」这一对。
