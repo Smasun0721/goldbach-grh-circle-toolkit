@@ -447,3 +447,36 @@ $0.719$ 至 $1.913$，并据此说 34% 的偶数上排除方向成立。那是�
 （支撑规模 $|S|$ 应当用 $|S_{\text{miss}}| = |S| - P$），更正后的数字是上表：
 一般偶数上根本没有可检出的情形。
 
+## 15. Möbius 通道的支撑残余（2026-12-10 追加）
+
+第 13 节的表显示，在整除类偶数上真正越过预算的常常是 **Möbius** 通道
+（$120120$、$300300$、$1111110$ 只有 Möbius 够），因此排除定理要同时给出
+Möbius 通道的残余。对五次根粗糙的补数 $m$，Möbius 函数是平方自由时的符号、
+非平方自由时的零，因此逐点有
+$$\mu(m) = 1 - 2\,\mathbf 1_{\Omega(m)=1} - \mathbf 1_{\neg\text{squarefree}(m)}
+  - 2\,\mathbf 1_{\Omega(m)=3 \,\wedge\, \text{squarefree}(m)}.$$
+（该式只需 $2 \le \Omega(m) \le 4$，五次根粗糙性正给出 $\Omega(m) \le 4$；
+素数补数那一项在真漏点处为空。）
+于是真漏点处支撑上的 Möbius 通道被迫为
+$$\sum_{p \in S} \mu(N-p) = |S| - NS - 2 A_3',$$
+其中 $NS$ 是支撑里非平方自由成员的个数，$A_3'$ 是平方自由的三因子成员个数。
+本轮新增的两条引理正是这两步：
+
+- `moebius_pointwise`：上面的逐点关系（只用 Mathlib 的
+  `ArithmeticFunction.moebius_apply_of_squarefree` 与 `moebius_eq_zero_of_not_squarefree`）；
+- `miss_support_mobius_residual`：把逐点关系求和，得出上式，
+  其中素数补数层的消失由漏点假设给出。
+
+于是整除类上的排除条件在 Möbius 通道上写成
+$$2 A_3' + NS + |D| + 1 < |S| - \mathrm{scale}\,N,$$
+与第 13 节的 Liouville 版本 $2 T_3 + |D| + 1 < |S| - \mathrm{scale}\,N$ 平行，
+并且两者可以取其一。
+实测（$N = 510510$）：Liouville 阈值 $3448.3$ 对实测 $T_3 = 3209$，
+Möbius 阈值 $3174.8$ 对实测 $A_3' = 2737$；$NS = 557$。
+另外，本轮还补上三条把「全窗口」与「$N$ 以下的素数」对齐的引理
+（`full_window_sample`、`full_window_liouville_value`、`full_window_moebius_value`）：
+窗口 $l=0,\ u=N$、模数 $q=1$、层 $d=1$、残类 $r=0$、阻尼 $t=1$ 的样本
+恰好是 $N$ 以下的素数，两个通道的权重分别是补数的 Liouville 值与 Möbius 值。
+这三步把红队 2 的排除方向压缩成一句可核验的话：
+**真漏点处，全窗口两个通道中至少有一个超过蓝组预算。**
+
