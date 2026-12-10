@@ -498,3 +498,26 @@ $q \in (N^{0.2}, N^{0.20002}]$——一个相对宽度只有 $N^{0.00002}$ 的�
 换句话说，红队 2 在整除类上的最后一步是一条**常数很松**的筛法估计：
 只要把中心带里 $q > N^{0.20002}$ 的那一段三因子成员数压到 $|S|$ 的三成以内即可，
 这正是社区那条平衡乘积公开题要做的事，只是需要把结论搬到全支撑上。
+
+## 17. 红队 2 是台面两个 6381 分任务之间的桥（2026-12-10 追加）
+
+台面有两条同分（$6381$）的大任务：
+`L-goldbach-rough-fifth-triples`（中心候选集上补数恰有三个素因子的成员至多 $3|C|/10$）
+与 `L-goldbach-rough-fifth-liouville`（同一候选集上补数的 Liouville 符号之和至多
+$(2/5-\eta)|C|$）。这两条恰好互为补数，而红队 2 正是它们之间的桥：
+
+- 真漏点处中心候选集 $C$ 上没有素数补数，第五次根恒等式给出
+  $$\sum_{p \in C} \lambda(N-p) = |C| - 2 T_3(C) \ge |C| - 2\cdot\tfrac{3}{10}|C| = \tfrac25 |C|,$$
+  与 `L-goldbach-rough-fifth-liouville` 的 $(2/5-\eta)|C|$ 只差一个 $\eta>0$；
+- 若中心带的三因子上界再搬到全支撑上（即第 16 节说的那条筛法估计），
+  则真漏点处全窗口的 Liouville 值超过预算，红队 2 的排除方向成立。
+
+所以：**台面这两条大任务一旦同时成立，就直接推出 Goldbach**（偶数 Goldbach 在
+$N \ge 4$ 全部成立），而红队 2 是把它们缝在一起的那一步。
+反过来，红队 2 一旦闭合，加上 `L-goldbach-rough-fifth-liouville`，
+也给出 Goldbach。这也解释了为什么红队 2 被标成「收尾一步」：
+它的难度不在解析，而在它同时依赖这两条大任务的结论。
+目前 `L-goldbach-rough-fifth-triples` 的状态是 `deps_incomplete` 且已有一个人在报备，
+`L-goldbach-rough-fifth-liouville` 同样是 `deps_incomplete`，
+`L-goldbach-blue-rough-fifth-balanced-product-switch`（中心带的大素因子情形，`ready`）
+是第 16 节那条缺失估计的最接近替代品。
