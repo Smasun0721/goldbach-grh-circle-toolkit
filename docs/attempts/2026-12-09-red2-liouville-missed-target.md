@@ -1502,3 +1502,34 @@ theorem witness_budget_excludes_miss {N₀ : ℕ} {Θ : ℕ → ℝ}
 
 本文件第 43.2 节的 `witness_budget_excludes_miss` 正是这一组合的形式化：
 `9864/5000 = 1.9728` 与 `9625/5000 = 1.925` 之差 `239` 即台面提到的 `239 * Theta / 5000`。
+
+## 45. 一个新的 Lean 陷阱：`linarith` 与「复合原子」（2026-12-11 追加）
+
+第 43.3 节写到 `linarith` 不认分数常数。进一步排查后发现更大的问题：
+**`linarith` 对「复合原子」也常常失败**。
+
+本轮 `witness_budget_excludes_miss` 的最终矛盾在数学上只是
+
+  `9864 * Theta N <= 5000 * |W N| <= 5000 * |S N| <= 9625 * Theta N`，且 `Theta N > 0`，
+
+其中 `Theta N`、`(W N).card`、`(S N).card` 都是「函数作用在变量上」的复合项。
+即便常数全是整数，`linarith` 仍然报 `linarith failed to find a contradiction`，
+而且错误信息里的上下文只显示最外层的假设（局部假设被截断），很难定位。
+
+**可靠写法**：把这些复合项先抽象成本地实数变量，矛盾就变成纯线性推理。
+
+```lean
+set w : ℝ := ((W N).card : ℝ) with hwdef
+set s : ℝ := ((S N).card : ℝ) with hsdef
+set th : ℝ := Θ N with thdef
+```
+
+随后每一步都写成对 `w`、`s`、`th` 的线性不等式（`rw [← thdef, ← hwdef] at hh` 把假设换到新变量上），
+`linarith` 即可稳定通过。这条经验对后续作者有用：只要判定里出现基数、计数或带参数的函数值，
+先抽象成局部实数变量再让 `linarith` 参与。
+
+顺带记下两个已核验的签名（本轮各浪费一次 CI 往返）：
+
+* `mul_le_mul_of_nonneg_left` 的两个显式参数顺序在不同 Mathlib 版本里不一致，
+  与其猜不如改写成 `linarith` 一步（`w <= s` 直接给出 `5000 * w <= 5000 * s` ✓）。
+* `lt_add_of_pos_right` 在本版是 `iff`，需要 `.mpr`。
