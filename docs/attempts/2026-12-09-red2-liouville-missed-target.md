@@ -1412,3 +1412,60 @@ theorem prime_layer_cost {N : ℕ} {S : Finset ℕ} {w : ℕ → ℝ} {t : ℝ}
 
 讨论帖 #7985 的阶段报告此前几次误发成了文件路径（`@C:\gbtmp\disc_red2_*.md`），本轮已补发正文，
 内容包含：核验状态、本文件新增的 `prime_layer_cost`、第 41 节的全范围插入点差距表、以及上面的陷阱清单。
+
+## 43. 两条新的桥接引理：中央带相关和与 `red miss` 路线的插件点（2026-12-11 追加）
+
+### 43.1 `miss_blocks_central_correlation`
+
+社区已核验模块 `Conjectures.Goldbach.CentralSupportWeightedWitness` 说明：中央支撑
+（`N/3 < k < 2N/3`）上的一个**严格正**相关和蕴含一个中央 Goldbach 表示。本轮把它的逆向
+形式化为本文件的一条引理：
+
+```lean
+theorem miss_blocks_central_correlation {N : ℕ} (w : ℕ → ℝ)
+    (hw : ∀ k, ¬ k.Prime → w k = 0)
+    (hmiss : ∀ p : ℕ, p < N → p.Prime → ¬ (N - p).Prime) :
+    (∑ k ∈ (Finset.range (N + 1)).filter (fun k => N < 3 * k ∧ 3 * k < 2 * N),
+      w k * w (N - k)) ≤ 0
+```
+
+含义：真漏点处，中央带上任何以素数为支撑的相关和都**非正**。因此社区 `red miss` 路线
+只要给出一个正相关下界，就立刻与漏点矛盾——这是该路线需要的组合学接口，已核验。
+
+### 43.2 `witness_budget_excludes_miss`：`red miss` 路线的插件点
+
+台面把候选拆成「真素数对」与「中央粗糙半素数」两类，并给出两个常数：
+见证下界 `1233/625 * Theta = 1.9728 * Theta`
+（`L-goldbach-red-miss-central-rough-semiprimes`），半素数上界 `1925/1000 * Theta = 1.925 * Theta`
+（`L-goldbach-red2-semiprime-tail-budget-two-thirds` 与 `...-six-tenths`）。
+因为 `1.9728 > 1.925`，两者在真漏点处不相容。本轮把这一组合写成一条可直接核验的定理：
+
+```lean
+theorem witness_budget_excludes_miss {N₀ : ℕ} {Θ : ℕ → ℝ}
+    {W : ℕ → Finset ℕ} {S : ℕ → Finset ℕ}
+    (hΘ : ∀ N : ℕ, N₀ ≤ N → Even N → 0 < Θ N)
+    (hW : ∀ N : ℕ, N₀ ≤ N → Even N → ∀ p ∈ W N, p.Prime ∧ p < N)
+    (hwit : ∀ N : ℕ, N₀ ≤ N → Even N →
+      (9864 : ℝ) * Θ N ≤ 5000 * (W N).card)
+    (hsemi : ∀ N : ℕ, N₀ ≤ N → Even N →
+      5000 * (S N).card ≤ (9625 : ℝ) * Θ N)
+    (hcover : ∀ N : ℕ, N₀ ≤ N → Even N → ∀ p ∈ W N,
+      p ∈ S N ∨ (N - p).Prime) :
+    ∀ N : ℕ, N₀ ≤ N → Even N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = N
+```
+
+常数取公分母 `5000`：`9864 - 9625 = 239`，正好是台面提到的 `239 * Theta / 5000`。
+于是红队 2 的最后一步被压缩成一句话：**只要把台面那道见证下界题与半素数预算题填上，
+本定理即给出 Goldbach，从而给出红队 2 的排除方向**（真漏点蕴含蓝组估计被违反，
+因为真漏点蕴含 Goldbach 失败，而 Goldbach 失败被本定理排除）。
+
+### 43.3 本轮新增的 Lean 陷阱
+
+1. `linarith` 把 `1233 / 625` 与小数 `1.9728` 都当成**非原子**（前者是除法，后者是 `OfScientific`），
+   于是含它们的乘积是二次项，`linarith` 直接失败。要写成整数标度（`9864`/`9625`/`5000`）。
+2. 即使全是整数系数，`linarith` 也可能无法把 `Θ N`、`(W N).card` 这类**复合原子**在两处认作同一个；
+   稳妥写法是用 `calc` 链 + `mul_le_mul_of_nonneg_left/right` 显式缩放，最后只用一次 `linarith`。
+3. `mul_le_mul_of_nonneg_left / _right` 的**非负性假设在第一个参数**：
+   `mul_le_mul_of_nonneg_left (h : 0 ≤ c) (h' : a ≤ b)`。
+4. `lt_add_of_pos_right : a < a + b ↔ 0 < b` 是 iff，要用 `.mpr`。
+5. `absurd : a → ¬ a → b`，**证明在前、反证在后**（`absurd hlt (not_lt_of_ge hchain)`）。
