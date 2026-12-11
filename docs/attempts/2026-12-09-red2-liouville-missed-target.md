@@ -1610,3 +1610,34 @@ $N=210$ 时满窗 Möbius 和为 $-38$，Liouville 和为 $-34$，预算 $27.2$�
 * `((X.filter (fun p => ...)).card : ℝ)` 这类断言必须**每个括号都对齐**：漏一个右括号时，
   报错会出现在后面几行（表现为 `unexpected token ':'`），而不是在漏括号的那一行。
 * `lt_trans` 需要两条**严格**不等式；上界由 `≤` 给出时要改用 `lt_of_le_of_lt`。
+
+## 49. 拆包可行，且「解析错误会级联」是本轮最贵的教训（2026-12-11 追加）
+
+本轮把证明文件拆成入口文件加同名目录辅助模块，台面 CLI 的 `read_submission_sources`
+原生支持这种布局（两个文件都必须是在任务基线之上**新增**的，辅助模块路径必须在
+`lean/Conjectures/Goldbach/LiouvilleRed2MissedTarget/` 之下，入口文件必须仍含冻结定理）。
+拆分后两个文件各约 61 KB 与 70 KB，**128 KiB 的单文件上限不再构成约束**，
+后续可以继续往文件里加引理而不用反复删减文档。
+
+拆包第一次失败的原因不是 CLI：是我把文件头里的 `namespace` 行保留在辅助文件里，
+又手工加了一次，于是辅助文件出现**重复的命名空间**。这件事的代价是整整两轮 CI 往返，
+而真正的原因在错误信息里完全看不出来：
+
+```
+Blue.lean:1313:99: error: Invalid field `union`: The environment does not contain `Finset.union`
+Blue.lean:1398:9: error: Unknown identifier `not_le_of_lt`
+```
+
+**「记号不存在」类的报错极可能是解析错误的级联**：同一个文件里若有一处括号不配对，
+Lean 的解析器状态被破坏，之后的报错会指向完全无关的地方（`.card` 被绑到 lambda 上、
+`Finset.union` 「不存在」、Mathlib 里的 `not_le_of_lt` 「未知」）。
+本轮在一个新引理里就踩到过一次：一处多写的右括号让后面三条报错全部指向无关的行。
+
+排查办法（成本低，建议照做）：
+1. 先看 CI 诊断里**第一条**报错的行号，那才是真正的错误；
+2. 之后的报错若提到 Mathlib 里肯定存在的记号，先怀疑解析器状态；
+3. 用括号平衡的脚本自查：`grep -n` 出可疑行后按行数配平 `(` 与 `)`。
+
+同理，`Nat.Prime` 这类结构不会被 `omega` 自动展开，`omega` 需要的是展开后的
+`2 <= p`；而 `Nat.minFac_prime` 在本版 Mathlib 里给出的是**素性**
+（`Nat.Prime (N - p).minFac`），不是「大于一」的界，两者不要混用。
