@@ -1363,3 +1363,52 @@ $\sim N(\log\log N)^2/(3\log N)$ 量级，远超门槛。
 5. **`rw` 会误改子项**：对 `S = A ∪ B` 做 `rw` 会把右侧里含 `S` 的部分一并改写。
    分块计数的正确做法是在抽象集合上做计数（`Finset.card_filter_add_card_filter_not`），不是对集合等式做 `rw`。
 6. **`linarith` 不支持二次项**：`(1 - 1 / L) / 2 * π` 这类乘积对 `linarith` 是二次项，需要先用 `generalize` 把乘积抽成一个原子。
+
+## 42. 已核验的声明清单与新增的删除障碍引理（2026-12-11 追加）
+
+本轮把证明文件推到「除冻结陈述的故意占位外零错误」的状态。CI 诊断只剩一行：
+
+```
+LiouvilleRed2MissedTarget.lean:2226:23: error: omega could not prove the goal
+```
+
+即主定理末行 `exact False.elim (by omega)` 的故意占位（静态守卫禁止 `sorry`，用可编译但断言失败的一行占位）。
+**其余全部声明逐条通过 Lean 编译**，文件约 2230 行、60 余条声明。
+
+本轮新核验通过的六条：`scaled_window_sieve_identity`、`scaled_window_small_odd_mass_excludes`、
+`scaled_window_miss_forces_odd_mass`、`central_candidates_in_window`、`odd_factor_mass_three_way_split`、
+`full_range_odd_mass_bound_excludes`。
+
+### 42.1 新增引理 `prime_layer_cost`（删除策略的量化障碍）
+
+讨论帖开头那段论证此前只在纸面上，本轮把它形式化并核验：
+
+```lean
+theorem prime_layer_cost {N : ℕ} {S : Finset ℕ} {w : ℕ → ℝ} {t : ℝ}
+    (ht : 0 ≤ t) (ht1 : t ≤ 1) (hw : ∀ p ∈ S, |w p| ≤ 1) :
+    |(∑ p ∈ S.filter (fun p => (N - p).Prime),
+        w p * (-t) ^ ArithmeticFunction.cardFactors (N - p))|
+      ≤ (S.filter (fun p => (N - p).Prime).card : ℝ)
+```
+
+含义：测试样本中「补数为素数」的那一层，其绝对总权重不超过该层的素数个数；而 `N` 以下补数为素数的
+个数是 `O(N/log²N)`，远小于蓝组预算 `π(N)/log log(N+16)`。因此**「删掉素数层」不可能单独制造出
+超预算的窗口**：任何闭合证明都必须让真漏点处的**实际反射和本身**超出预算，而不是靠删除。
+这条引理与本文件已有的 `miss_odd_factors_split`（真漏点处奇因子质量的构成）合在一起，
+把「删除路线无效」这件事完全形式化了。
+
+### 42.2 本轮修正的 Lean 陷阱清单（已核验）
+
+1. `Nat.le_of_dvd (h : 0 < n) : m ∣ n → m ≤ n`，不是单参版本。
+2. `s.filter (fun p => …).card` 会被解析成 `s.filter ((fun p => …).card)`，必须写成 `((s.filter (fun p => …))).card`。
+3. `Finset.card_filter_add_card_filter_not p (s := …)` 的 `s` 是隐形的；位置传参会被解释成「应用到一个已经是等式的项上」。
+4. `Finset.mem_filter` 的合取层级右结合，要按 `hp.2.2.2.2` 这样的深度取。
+5. `generalize h : e = x` 给出 `h : e = x`，随后要用 `rw [← h]` 才能把 `x` 换回 `e`。
+6. `linarith` 不支持二次项：`(1 - 1 / L) / 2 * π` 这类乘积要先 `generalize` 成原子。
+7. 计数分块不要对集合等式做 `rw`（会把含该集合的子项一并改写），改用 `Finset.card_filter_add_card_filter_not` 在抽象集合上计数。
+8. `ArithmeticFunction.cardFactors_eq_one_iff_prime : cardFactors n = 1 ↔ n.Prime`，从 `Prime` 反推要用 `.mpr`。
+
+### 42.3 与社区的同步
+
+讨论帖 #7985 的阶段报告此前几次误发成了文件路径（`@C:\gbtmp\disc_red2_*.md`），本轮已补发正文，
+内容包含：核验状态、本文件新增的 `prime_layer_cost`、第 41 节的全范围插入点差距表、以及上面的陷阱清单。
